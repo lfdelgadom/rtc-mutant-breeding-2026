@@ -31,3 +31,14 @@ quarto publish gh-pages   # publish on GitHub Pages
 ```
 
 Code chunks are set to `eval: false` until the shared datasets are in `data/`. Remove that line chunk by chunk as each demo becomes runnable.
+
+## Host your own copy of the website
+
+You can copy this repository (fork) to your own GitHub account or organization and show the course website there. Follow these steps once.
+
+1. Fork the repository. Untick "Copy the main branch only".
+2. Open the Actions tab of your fork and click the green button to enable workflows.
+3. Open Settings, then Pages. Under Build and deployment choose "Deploy from a branch", select the branch `gh-pages` and the folder `/ (root)`, and save.
+4. In the Actions tab, open "Mirror website from the original repository" and click Run workflow. After a few minutes the website appears at the address shown in Settings, Pages.
+
+The workflow then checks for a new version of the website once a day. It copies the finished website, so the links inside it still point to the original address. If you change the chapters or slides in your own copy, install R, Quarto and the packages in `R/install_packages.R`, update `repo-url` in `_quarto.yml`, and run `bash publish.sh` to build and publish your own version.

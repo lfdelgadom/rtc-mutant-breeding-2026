@@ -1,0 +1,25 @@
+# Copies the finished course website (branch gh-pages) from the original
+# repository into this fork. It does not need R or Quarto.
+# It does nothing in the original repository.
+name: Mirror website from the original repository
+
+on:
+  workflow_dispatch:        # run it by hand from the Actions tab
+  schedule:
+    - cron: "17 6 * * *"    # and once a day
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    if: github.repository != 'lfdelgadom/rtc-mutant-breeding-2026'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Copy the website branch from the original repository
+        run: |
+          git fetch --no-tags https://github.com/lfdelgadom/rtc-mutant-breeding-2026.git gh-pages
+          git push --force origin FETCH_HEAD:refs/heads/gh-pages
