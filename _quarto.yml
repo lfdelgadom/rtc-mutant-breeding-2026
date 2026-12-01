@@ -50,8 +50,6 @@ book:
         - part2-week2/12-analysis-pipeline.qmd
         - part2-week2/13-mutant-populations.qmd
         - part2-week2/14-llm-assistants.qmd
-        - part2-week2/15-selection-mutation-breeding.qmd
-        - part2-week2/16-participant-projects.qmd
     - references.qmd
 
 bibliography: references.bib
