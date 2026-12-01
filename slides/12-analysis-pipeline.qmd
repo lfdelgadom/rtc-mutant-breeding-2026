@@ -167,7 +167,7 @@ This is the same idea as the NIR spectra we saw before. Machines and sensors giv
 ![](images/cassava_breeding_clonal_evaluation.png){fig-align="center" height="390px"}
 
 ::: small-note
-Stages of clonal evaluation in cassava breeding. Early stages have few plants and little replication. Later stages have more plots and more locations. Figure: Morales et al. (2022).
+Stages of clonal evaluation in cassava breeding. Early stages have few plants and little replication. Later stages have more plots and more locations. Figure: Ceballos et al. (2016).
 :::
 
 ## Data lives in a breeding database
