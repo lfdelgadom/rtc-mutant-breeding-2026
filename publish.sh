@@ -64,8 +64,15 @@ done
 
 # 2. Render the book as a website (it copies the slides into _book/)
 echo ""
-echo "==> Rendering the book (HTML)"
-quarto render --to html
+echo "==> Rendering the book (HTML and PDF)"
+# Both formats in one run, so the PDF button on the website has a file to open.
+# If the PDF fails (for example LaTeX is missing), publish the HTML anyway.
+if ! quarto render; then
+  echo ""
+  echo "!!  The PDF could not be built. Publishing the website without the PDF."
+  echo "!!  Send the error above to Claude to fix it."
+  quarto render --to html
+fi
 
 # 3. Publish the website on GitHub Pages (branch gh-pages)
 echo ""
